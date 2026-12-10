@@ -9,7 +9,7 @@ from telegram import Update, InlineKeyboardButton as Btn, InlineKeyboardMarkup a
 from telegram.ext import (ApplicationBuilder, CommandHandler, CallbackQueryHandler,
                           MessageHandler, filters, ContextTypes)
 
-BOT_TOKEN = os.environ["9245323400:AAGVDTelxTavL12dSWL-xnagya2aaoC7rQQ"]
+BOT_TOKEN = os.environ["BOT_TOKEN"]
 ADMIN_GROUP_ID = int(os.getenv("-1003871242942", "-1003871242942"))
 ADMIN_IDS = {int(x) for x in os.getenv("1751874610", "1751874610").split(",") if x.strip()}
 MINI_APP_URL = os.getenv("MINI_APP_URL") or os.environ["RENDER_EXTERNAL_URL"]
