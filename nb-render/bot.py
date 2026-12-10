@@ -9,11 +9,11 @@ from telegram import Update, InlineKeyboardButton as Btn, InlineKeyboardMarkup a
 from telegram.ext import (ApplicationBuilder, CommandHandler, CallbackQueryHandler,
                           MessageHandler, filters, ContextTypes)
 
-BOT_TOKEN = os.environ["BOT_TOKEN"]
+BOT_TOKEN = os.environ["9245323400:AAGFNE0R9rjn8IisPwsbI6IsgjPYHT0JBPg"]
 ADMIN_GROUP_ID = int(os.getenv("ADMIN_GROUP_ID", "-1003871242942"))
-ADMIN_IDS = {int(x) for x in os.getenv("ADMIN_IDS", "").split(",") if x.strip()}   # your Telegram ID
+ADMIN_IDS = {int(x) for x in os.getenv("1751874610", "").split(",") if x.strip()}   # your Telegram ID
 MINI_APP_URL = os.getenv("MINI_APP_URL") or os.environ["RENDER_EXTERNAL_URL"]   # your Render address (https://...onrender.com)
-R_URL, R_TOK = os.environ["UPSTASH_REDIS_REST_URL"], os.environ["UPSTASH_REDIS_REST_TOKEN"]
+R_URL, R_TOK = os.environ["https://humble-camel-190106.upstash.io"], os.environ["********"]
 
 PACKAGES = {   # key: (button, price ETB, what is included)
     "grade_9":      ("📗 Grade 9 Student", 200, "All Grade 9 subjects, unit by unit"),
