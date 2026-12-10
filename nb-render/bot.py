@@ -9,7 +9,7 @@ from telegram import Update, InlineKeyboardButton as Btn, InlineKeyboardMarkup a
 from telegram.ext import (ApplicationBuilder, CommandHandler, CallbackQueryHandler,
                           MessageHandler, filters, ContextTypes)
 
-BOT_TOKEN = os.environ["9245323400:AAGFNE0R9rjn8IisPwsbI6IsgjPYHT0JBPg"]
+BOT_TOKEN = os.environ["9245323400:AAGVDTelxTavL12dSWL-xnagya2aaoC7rQQ"]
 ADMIN_GROUP_ID = int(os.getenv("ADMIN_GROUP_ID", "-1003871242942"))
 ADMIN_IDS = {int(x) for x in os.getenv("1751874610", "").split(",") if x.strip()}   # your Telegram ID
 MINI_APP_URL = os.getenv("MINI_APP_URL") or os.environ["RENDER_EXTERNAL_URL"]   # your Render address (https://...onrender.com)
