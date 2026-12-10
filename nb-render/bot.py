@@ -10,10 +10,10 @@ from telegram.ext import (ApplicationBuilder, CommandHandler, CallbackQueryHandl
                           MessageHandler, filters, ContextTypes)
 
 BOT_TOKEN = os.environ["9245323400:AAGVDTelxTavL12dSWL-xnagya2aaoC7rQQ"]
-ADMIN_GROUP_ID = int(os.getenv("ADMIN_GROUP_ID", "-1003871242942"))
-ADMIN_IDS = {int(x) for x in os.getenv("1751874610", "").split(",") if x.strip()}   # your Telegram ID
-MINI_APP_URL = os.getenv("MINI_APP_URL") or os.environ["RENDER_EXTERNAL_URL"]   # your Render address (https://...onrender.com)
-R_URL, R_TOK = os.environ["https://humble-camel-190106.upstash.io"], os.environ["********"]
+ADMIN_GROUP_ID = int(os.getenv("-1003871242942", "-1003871242942"))
+ADMIN_IDS = {int(x) for x in os.getenv("1751874610", "1751874610").split(",") if x.strip()}
+MINI_APP_URL = os.getenv("MINI_APP_URL") or os.environ["RENDER_EXTERNAL_URL"]
+R_URL, R_TOK = os.environ["https://humble-camel-190106.upstash.io"], os.environ["ggAAAAAAAuaaAAIgcDFs87A4wayHknEwNrMr9o2TnhoV8fXvxTXp1StmUrJG0w"]
 
 PACKAGES = {   # key: (button, price ETB, what is included)
     "grade_9":      ("📗 Grade 9 Student", 200, "All Grade 9 subjects, unit by unit"),
