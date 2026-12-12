@@ -1,0 +1,149 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>NB Tutorial Service</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f172a;--card:#1e293b;--bd:#334155;--ac:#3b82f6;--tx:#f8fafc;--mu:#94a3b8;--ok:#22c55e;--no:#ef4444}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--tx);min-height:100vh;padding:16px}
+button{color:inherit;font:inherit}
+.w{max-width:480px;margin:0 auto}
+header{text-align:center;margin-bottom:16px}
+.logo{width:48px;height:48px;background:linear-gradient(135deg,#3b82f6,#1d4ed8);border-radius:14px;display:inline-flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:8px}
+h1{font-size:20px;font-weight:800}header p{font-size:12px;color:var(--mu);margin-top:2px}#stu{color:#fbbf24}
+h2{font-size:16px;font-weight:800;margin-bottom:12px}h3{font-size:14px;line-height:1.4;margin:4px 0 12px}
+small{font-size:11px;color:var(--mu);display:block}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px}
+.ck{cursor:pointer;display:flex;align-items:center;gap:12px;transition:.15s}.ck:active{transform:scale(.98);border-color:var(--ac)}
+.col{display:flex;flex-direction:column;gap:10px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gc{flex-direction:column;align-items:flex-start;gap:6px;font-size:18px}
+.lab{font-size:12px;font-weight:700;text-transform:uppercase;color:var(--mu);margin-bottom:12px}
+.b{font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;background:rgba(148,163,184,.15)}
+.na{background:rgba(59,130,246,.15);color:#60a5fa}.so{background:rgba(245,158,11,.15);color:#fbbf24}
+.ic,.num{width:40px;height:40px;border-radius:10px;background:rgba(59,130,246,.15);color:var(--ac);display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0}
+.bk{background:none;border:0;color:var(--ac);font-weight:600;font-size:14px;padding:6px 0;margin-bottom:12px;cursor:pointer}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--card);padding:4px;border-radius:12px;border:1px solid var(--bd);margin-bottom:14px}
+.tabs button{padding:10px;border-radius:8px;border:0;background:none;color:var(--mu);font-size:12px;font-weight:700}.tabs .on{background:var(--ac);color:#fff}
+.btn{background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#fff;font-weight:700;border:0;border-radius:12px;padding:14px;width:100%;cursor:pointer;margin-top:4px}
+.q{margin-bottom:16px}.ac{color:var(--ac);font-weight:700}
+.op{background:rgba(15,23,42,.6);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;margin-bottom:10px;cursor:pointer;display:flex;gap:12px;font-size:13px;line-height:1.4}
+.k{width:24px;height:24px;border-radius:6px;background:var(--bd);font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.op.sel{border-color:var(--ac);background:rgba(59,130,246,.12)}
+.ok{background:rgba(34,197,94,.15);border-color:var(--ok);color:#4ade80}.no{background:rgba(239,68,68,.15);border-color:var(--no);color:#f87171}
+.ex{background:rgba(30,41,59,.9);border-left:4px solid var(--ac);border-radius:8px;padding:12px;margin-top:12px;font-size:12px;line-height:1.5;color:#cbd5e1}
+.row{display:flex;justify-content:space-between;gap:8px;margin-bottom:10px}
+.stk{position:sticky;top:0;background:var(--bg);padding:6px 0 4px;z-index:5;margin-bottom:10px}.pgt{height:6px;background:var(--bd);border-radius:9px}.tally{display:flex;gap:6px;margin-bottom:8px}.t{flex:1;text-align:center;font-size:12px;font-weight:700;padding:7px 4px;border-radius:10px;background:var(--card);border:1px solid var(--bd)}.t.ok{border-color:var(--ok)}.t.no{border-color:var(--no)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:6px}.st{text-align:center;font-size:12px;font-weight:700;padding:12px 4px;border-radius:12px;background:var(--card);border:1px solid var(--bd);color:var(--mu)}.st b{display:block;font-size:22px;color:var(--tx)}.st.ok{border-color:var(--ok)}.st.no{border-color:var(--no)}.pgt i{display:block;height:100%;width:0;background:var(--ac);border-radius:9px;transition:.2s}
+.al{background:rgba(239,68,68,.15);border:1px solid var(--no);color:#f87171;border-radius:10px;padding:10px 14px;font-size:12px;font-weight:600;margin-bottom:10px}
+.rv{font-size:12px;padding:6px 10px;border-radius:6px;margin-top:4px;background:rgba(148,163,184,.1);color:var(--mu)}
+.ctr{text-align:center;margin:16px 0}.tr{font-size:40px}.sc{font-size:32px;font-weight:800;color:var(--ac)}
+#md{position:fixed;inset:0;background:rgba(15,23,42,.88);display:flex;align-items:center;justify-content:center;padding:20px;z-index:9}
+#md .card{width:100%;max-width:400px;border-color:var(--ac)}#md .card .card{margin-bottom:10px;border-color:var(--bd)}
+</style></head><body>
+<div class="w">
+<header><div class="logo">📚</div><h1>NB Tutorial Service</h1><p>Ethiopian Curriculum &amp; Entrance Exam Hub</p><p id="stu"></p></header>
+<button id="bk" class="bk" onclick="back()" hidden>← Back</button>
+<main id="v"></main>
+</div>
+<div id="md" hidden><div class="card"><h2>Choose Practice Mode</h2>
+<div class="card ck" onclick="begin('i')"><div><b style="color:#60a5fa">⚡ Immediate Feedback</b><small>See correct/wrong and the explanation right after each answer.</small></div></div>
+<div class="card ck" onclick="begin('e')"><div><b>📝 Exam Mode</b><small>Answer everything, then see your score and all explanations.</small></div></div>
+<button class="bk" onclick="$('md').hidden=true">Cancel</button></div></div>
+<script>
+const tg=window.Telegram&&Telegram.WebApp;
+if(tg){tg.ready();tg.expand();tg.BackButton.onClick(()=>back())}
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const user=(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user&&tg.initDataUnsafe.user.first_name)||"Student";
+$("stu").textContent="Student: "+user;
+const GR=[["G9","Grade 9","General"],["G10","Grade 10","General"],["G11_NAT","Grade 11","Natural"],["G11_SOC","Grade 11","Social"],["G12_NAT","Grade 12","Natural"],["G12_SOC","Grade 12","Social"]];
+const YR=[2015,2016,2017],IC={Math:"🧮",Phys:"⚛️",Chem:"🧪",Biol:"🧬",Engl:"🔤",Geog:"🌍",Hist:"🏛️",Econ:"📈",Citi:"⚖️",Info:"💻",Heal:"🏃",Gene:"💼",Agri:"🌾"};
+/* Syllabus: one line per subject -> Subject|unit;unit;...  (unit titles are the keys in the q/*.json files) */
+const SYL={
+G9:`Mathematics|Further on Sets;The Number System;Solving Equations;Solving Inequalities;Introduction to Trigonometry;Regular Polygons;Congruency and Similarity;Vectors in Two Dimensions;Statistics and Probability
+Physics|Physics and Human Society;Physical Quantities;Motion in a Straight Line;Force, Work and Energy;Simple Machines;Mechanical Oscillation and Sound Wave;Temperature and Thermometry
+Chemistry|Chemistry and Its Importance;Measurements and Scientific Methods;Structure of the Atom;Periodic Classification of Elements;Chemical Bonding
+Biology|Introduction to Biology;Characteristics and Classification of Organisms;Cells;Reproduction;Human Health, Nutrition, and Disease;Ecology
+English for Ethiopia|Living in Urban Areas;Study Skills;Traffic Accident;National Parks;Horticulture;Poverty in Ethiopia;Community Services;Communicable Diseases;Fairness and Equity;The Internet
+Geography|Geological History and Topography of Ethiopia;Climate of Ethiopia;Natural Resource Base of Ethiopia;Population and Demographic Characteristics of Ethiopia;Major Economic and Cultural Activities in Ethiopia;Human–Natural Environment Interactions in Ethiopia;Contemporary Geographic Issues and Public Concerns in Ethiopia;Geographic Inquiry Skills and Techniques
+History|The Discipline of History and Human Evolution;Ancient World Civilizations up to c. 500 AD;Peoples and States in Ethiopia and the Horn to the End of 13th C.;The Middle Ages and Early Modern World, c. 500 to 1750s;Peoples and States of Africa to 1500;Africa and the Outside World, 1500–1880s;States, Principalities, Population Movements and Interactions in Ethiopia (13th–Mid-16th C.);Political, Social and Economic Processes in Ethiopia, Mid-16th to Mid-19th C.
+Economics|Introducing Economics;The Basic Economic Problems and Economic Systems;Economic Resources and Markets;Introduction to Demand and Supply;Introduction to Production and Cost;Introduction to Money;Introduction to Macroeconomics;Basic Entrepreneurship
+Citizenship Education|Ethical Values;The Culture of Using Digital Technology;Constitution and Constitutionalism;Understanding Indigenous Knowledge;Multiculturalism in Ethiopia;National Unity Through Diversity;Problem Solving Skills;Ethiopia’s Foreign Relations in East Africa
+Information Technology|Organization of Files;Computer Network;Application Software;Image Processing and Multimedia;Information and Computer Security;Fundamentals of Programming`,
+G10:`Mathematics|Relations and Functions;Polynomial Functions;Exponential and Logarithmic Functions;Trigonometric Functions;Circles;Solid Figures;Coordinate Geometry
+Physics|Vector Quantities;Uniformly Accelerated Motion;Elasticity and Static Equilibrium of Rigid Body;Static and Current Electricity;Magnetism;Electromagnetic Waves and Geometrical Optics
+Chemistry|Chemical Reactions and Stoichiometry;Solutions;Important Inorganic Compounds;Energy Changes and Electrochemistry;Metals and Nonmetals;Hydrocarbons and Their Natural Sources
+Biology|Sub-fields of Biology;Plants;Biochemical Molecules;Cell Reproduction;Human Biology;Ecological Interaction
+English for Ethiopia|Population Growth;Travel Behaviors;Punctuality;Tourist Attractions;Honey Processing;Migration;Branding Ethiopia and National Identity;The Healing Power of Plants;Multilingualism;Digital Vs Satellite Television
+Geography|Landforms of Africa;Climate of Africa;Natural Resource Base of Africa;Population of Africa;Major Economic and Cultural Activities of Africa;Human–Natural Environment Interactions;Geographic Issues and Public Concerns in Africa;Geospatial Information and Data Processing
+History|Development of Capitalism and Nationalism (1815–1914);Africa and the Colonial Experience (1880s–1960s);Social, Economic and Political Developments in Ethiopia (mid-19th c. to 1941);Society and Politics in the Age of World Wars (1914–1945);Global and Regional Developments Since 1945;Ethiopia: Internal Developments and External Influences;Africa Since 1960;Post-1991 Developments in Ethiopia;Indigenous Knowledge and Heritages of Ethiopia
+Economics|Theory of Consumer Behaviour;Theories of Demand and Supply;Theories of Production and Cost;Market Structure;Banking and Finance;Economic Growth;The Ethiopian Economy;Business Startups and Innovation
+Citizenship Education|Democracy and Democratization;Citizens in the Digital Technology Age;Understanding Good Governance;Peace and Indigenous Conflict Resolution Mechanisms;Federalism in Ethiopia;Human Rights;Patriotism;Globalization and Global Issues
+Information Technology|Organization of Files;Computer Network;Application Software;Image Processing and Multimedia;Information and Computer Security;Fundamentals of Programming`,
+G11_NAT:`Mathematics|Relations and Functions;Rational Expressions and Rational Functions;Matrices;Determinants and Their Properties;Vectors;Transformations of the Plane;Statistics;Probability
+English|Environmental Hazards;Civilization;Causes of Road Traffic Accidents;People and Natural Resources;Irrigation;Global Warming;Patriotism;Efficiency of Health Services;Indigenous Conflict Resolution;Artificial Intelligence
+Physics|Physics and Human Society;Vectors;Motion in One and Two Dimensions;Dynamics;Heat Conduction and Calorimetry;Electrostatics and Electric Circuit;Nuclear Physics
+Chemistry|Atomic Structure and Periodic Properties of the Elements;Chemical Bonding;Physical States of Matter;Chemical Kinetics;Chemical Equilibrium;Some Important Oxygen-Containing Organic Compounds
+Biology|Biology and Technology;Animals;Enzymes;Genetics;The Human Body Systems;Population and Natural Resources
+Agriculture|Introduction to Crop Production;Field Crops Production and Management;Industrial Crops Production and Management;Introduction to Farm Animals;Animal Feeds and Feeding Practices;Animal Genetics and Breeding Practices;Farm Animals Housing;Basic Animal Health and Disease Control;Dairy Cattle Production and Management;Introduction to Natural Resources;Management of Natural Resources;Concepts of Biodiversity;Climate Change Adaptation and Mitigation;Mechanized Farming;Introduction to Human Nutrition;Diversified Food Production and Consumption
+Information Technology|Information Systems and Its Applications;Emerging Technologies;Database Management;Web Development;Hardware Troubleshooting and Preventive Maintenance;Fundamentals of Programming`,
+G11_SOC:`Mathematics|Relations and Functions;Rational Expressions and Rational Functions;Matrices;Determinants and Their Properties;Vectors;Transformations of the Plane;Statistics;Probability
+English|Environmental Hazards;Civilization;Causes of Road Traffic Accidents;People and Natural Resources;Irrigation;Global Warming;Patriotism;Efficiency of Health Services;Indigenous Conflict Resolution;Artificial Intelligence
+Geography|Formation of the Continents;Climate Classification and Climate Regions of Our World;Natural Resources and Conflicts Over Resources;Global Population Dynamics and Challenges;Geography and Economic Development
+History|History, Historiography, and Human Evolution;Major Spots of Ancient World Civilizations up to c. 500 A.D;Peoples, States and Historical Processes in Ethiopia and the Horn to the End of the 13th Century;The Middle Ages and Early Modern World, c. 500 AD–1789;Peoples and States of Africa to 1500;Africa and the Outside World: 1500–1880s;States, Principalities, Population Movements and Interactions in Ethiopia (13th to Mid-16th Century);Political, Social, and Economic Processes in Ethiopia, Mid-16th to Mid-19th Century;The Age of Revolutions, 1789 to 1815
+Economics|Theory of Consumer Behavior and Demand;Market Structure and the Decision of Firms;National Income Accounting;Consumption, Saving and Investment;Trade and Finance;Economic Development;Main Sectors, Strategic Policies and Strategies of Ethiopia
+Information Technology|Information Systems and Its Applications;Emerging Technologies;Database Management;Web Development;Hardware Troubleshooting and Preventive Maintenance;Fundamentals of Programming`,
+G12_NAT:`Mathematics|Limits and Continuity of Functions;Differential Calculus;Applications of Differential Calculus;Integral Calculus;Applications of Integral Calculus;Differential Equations;Three-Dimensional Geometry and Vectors;Inferential Statistics and Hypothesis Testing
+Physics|Electric Fields and Potential;Electric Current, Circuits, and Resistance;Magnetic Fields and Electromagnetic Induction;Alternating Current Circuits;Electromagnetic Waves and Geometrical Optics;Atomic and Quantum Physics;Nuclear Physics and Particles
+Chemistry|Solutions and Colligative Properties;Acid-Base and Solubility Equilibria;Functional Groups in Organic Chemistry;Polymers and Biomolecules;Industrial Chemistry and Environmental Safety;Nuclear Chemistry
+Biology|Evolution and Speciation;Ecosystems, Biomes, and Energy Flow;Animal Behavior and Physiology;Applied Biology and Biotechnology;Biodiversity Conservation in Ethiopia`,
+G12_SOC:`Mathematics|Differential Calculus Basics for Business/Social Sciences;Integral Calculus Applications;Linear Programming and Optimization;Advanced Probability and Data Analysis;Inferential Statistics
+Geography|Advanced Map Reading and Spatial Analysis;GIS (Geographic Information Systems) Applications;Natural Resource Potential and Management in Ethiopia;Regional Geography of Africa and Global Trade;Climate Change, Vulnerability, and Policy
+History|World War II and Its Global Aftermath;Contemporary History of Ethiopia;Liberation Movements and Post-Colonial Africa;Globalization, International Organizations, and Modern Alliances
+Economics|Advanced Macroeconomic Policies;International Trade and Exchange Rates;Public Finance and Taxation Systems in Ethiopia;Development Economics and Ethiopia's Growth Strategies`};
+
+let stack=[],tab="U",pend,mode,qs=[],title="",ans={};const cache={};let timed=false,tmr=null,tleft=0,PROG={},UNTIL="";
+const parse=g=>SYL[g].split("\n").map(l=>{const[a,b]=l.split("|");return{n:a,u:b.split(";")}});
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const isE=k=>k.startsWith("G12")&&tab=="E";
+/* Questions are fetched per subject (q/<grade>/<subject>.json) and cached, so the home screen stays tiny and fast. */
+const HDRS=()=>({"X-Init-Data":tg?tg.initData:""});
+let ACC=new Set(),NOAUTH=false;
+async function loadQ(g,s){const k=g+"/"+slug(s);if(cache[k])return cache[k];
+ try{const r=await fetch("/api/q?g="+g+"&s="+slug(s),{headers:HDRS()});cache[k]=r.ok?await r.json():{}}catch(e){return{}}return cache[k]}
+async function boot(){try{const r=await fetch("/api/q",{headers:HDRS()});if(r.ok){const j=await r.json();ACC=new Set(j.grades);UNTIL=j.until||"";try{const p=await fetch("/api/progress",{headers:HDRS()});if(p.ok)PROG=await p.json()}catch(e){}}else NOAUTH=true}catch(e){NOAUTH=true}home()}
+function openG(i){if(!ACC.has(GR[i][0])){const m=NOAUTH?"Please open this app from the NB Exam bot.":"🔒 This grade is locked. Get access through the bot after payment.";tg?tg.showAlert(m):alert(m);return}push(vSubj(i))}
+function ui(h){$("v").innerHTML=h;$("bk").hidden=!stack.length;if(tg)stack.length?tg.BackButton.show():tg.BackButton.hide();scrollTo(0,0)}
+function push(f){stack.push(f);f()}
+function back(){stopTimer();stack.pop();(stack[stack.length-1]||home)()}
+function home(){stopTimer();stack=[];ui((NOAUTH?`<div class="al">Please open this app from the NB Exam bot.</div>`:"")+`${UNTIL&&ACC.size?`<small style="text-align:center;margin-bottom:12px">✅ Access valid until ${UNTIL}</small>`:""}<p class="lab">Select Grade &amp; Stream</p><div class="grid">`+GR.map((g,i)=>`<div class="card ck gc" style="${ACC.has(g[0])?"":"opacity:.55"}" onclick="openG(${i})"><span class="b ${g[2]=="Social"?"so":"na"}">${g[2]}</span><b>${ACC.has(g[0])?"":"🔒 "}${g[1]}</b></div>`).join("")+`</div>`)}
+const vSubj=gi=>()=>{const k=GR[gi][0],L=parse(k),g12=k.startsWith("G12");
+ ui(`<h2>${GR[gi][1]} ${GR[gi][2]} – Subjects</h2>`+(g12?`<div class="tabs"><button class="${tab=="U"?"on":""}" onclick="tab='U';stack[stack.length-1]()">📖 Units</button><button class="${tab=="E"?"on":""}" onclick="tab='E';stack[stack.length-1]()">🎓 Entrance Exams</button></div>`:"")+`<div class="col">`+L.map((s,i)=>`<div class="card ck" onclick="push(vUnits(${gi},${i}))"><span class="ic">${IC[s.n.slice(0,4)]||"📘"}</span><div><b>${s.n}</b><small>${isE(k)?"Past papers 2015–2017":s.u.length+" units"}</small></div></div>`).join("")+`</div>`)};
+const vUnits=(gi,si)=>async()=>{const k=GR[gi][0],s=parse(k)[si],E=isE(k);
+ ui(`<small>Loading…</small>`);const Q=await loadQ(k,s.n),items=E?YR.map(y=>"Entrance "+y):s.u;
+ ui(`<h2>${s.n} – ${E?"Past Papers":"Units"}</h2><div class="col">`+items.map((u,i)=>{const n=(Q[u]||[]).length;return`<div class="card ck" onclick="start(${gi},${si},${i})"><span class="num">${E?"📄":i+1}</span><div><b>${esc(u)}</b><small>${n?n+" questions"+(PROG[k+"/"+s.n+"/"+u]?` • Best: ${PROG[k+"/"+s.n+"/"+u].b}/${PROG[k+"/"+s.n+"/"+u].n}`:""):"Coming soon"}</small></div></div>`}).join("")+`</div>`)};
+function start(gi,si,i){const k=GR[gi][0],s=parse(k)[si],u=(isE(k)?YR.map(y=>"Entrance "+y):s.u)[i],q=(cache[k+"/"+slug(s.n)]||{})[u];
+ if(!q||!q.length){const m="Questions for this topic are coming soon.";tg?tg.showAlert(m):alert(m);return}
+ pend={qs:q,title:GR[gi][1]+" "+GR[gi][2]+" • "+s.n+" • "+u,timed:isE(k),key:k+"/"+s.n+"/"+u};$("md").hidden=false}
+function begin(m){$("md").hidden=true;mode=m;qs=pend.qs;title=pend.title;timed=!!pend.timed&&m=="e";push(vQuiz)}
+const vQuiz=()=>{ans={};ui(`<div class="row"><span class="b na">${esc(title)}</span><span class="b">${mode=="i"?"⚡ Instant":"📝 Exam"}</span></div><div class="stk"><div class="tally" id="tl"></div><div class="pgt"><i id="pb"></i></div></div>`+
+ qs.map((x,i)=>`<div class="card q" id="q${i}"><small class="ac">Question ${i+1} of ${qs.length}</small><h3>${esc(x.q)}</h3>`+x.o.map((o,j)=>`<div class="op" id="o${i}_${j}" onclick="pick(${i},${j})"><span class="k">${"ABCDEF"[j]}</span><span>${esc(o)}</span></div>`).join("")+`<div class="ex" id="e${i}" hidden><b>Explanation:</b> ${esc(x.e)}</div></div>`).join("")+
+ `<div id="al" class="al" hidden></div><button class="btn" onclick="finish()">🏁 View Results</button>`);tally();startTimer()};
+function stopTimer(){clearInterval(tmr);tmr=null}
+function paint(){const e=$("tm");if(e){const m=Math.floor(tleft/60),s=tleft%60;e.textContent="⏱ "+m+":"+String(s).padStart(2,"0")}}
+function startTimer(){stopTimer();if(!timed)return;tleft=qs.length*60;paint();tmr=setInterval(()=>{tleft--;paint();if(tleft<=0){stopTimer();finish(true)}},1000)}
+function saveProg(sc){if(!pend||!pend.key)return;const k=pend.key,n=qs.length;fetch("/api/progress",{method:"POST",headers:{...HDRS(),"Content-Type":"application/json"},body:JSON.stringify({k,c:sc,n})}).then(r=>r.ok?r.json():null).then(o=>{if(o)PROG[k]=o}).catch(()=>{})}
+function pick(i,j){const x=qs[i];if(mode=="i"&&ans[i]!=null)return;ans[i]=j;
+ x.o.forEach((_,t)=>{$("o"+i+"_"+t).className="op"+(mode=="i"?(t==x.a?" ok":t==j?" no":""):t==j?" sel":"")});
+ if(mode=="i")$("e"+i).hidden=false;
+ $("q"+i).style.borderColor="";$("al").hidden=true;$("pb").style.width=Object.keys(ans).length/qs.length*100+"%";tally()}
+function tally(){const n=qs.length,a=Object.keys(ans).length;let c=0;qs.forEach((x,i)=>{if(ans[i]==x.a)c++});$("tl").innerHTML=mode=="i"?`<span class="t ok">✅ Correct: ${c}</span><span class="t no">❌ Wrong: ${a-c}</span><span class="t">⏳ Left: ${n-a}</span>`:`<span class="t">📝 Answered: ${a} / ${n}</span>${timed?'<span class="t" id="tm"></span>':""}`;paint()}
+function finish(force){const miss=qs.map((_,i)=>i).filter(i=>ans[i]==null);
+ if(miss.length&&!force){miss.forEach(i=>$("q"+i).style.borderColor="#ef4444");const a=$("al");
+  a.textContent="Please answer question"+(miss.length>1?"s ":" ")+miss.slice(0,10).map(i=>i+1).join(", ")+(miss.length>10?"…":"")+" first.";a.hidden=false;
+  $("q"+miss[0]).scrollIntoView({behavior:"smooth",block:"center"});return}
+ const sc=qs.filter((x,i)=>ans[i]==x.a).length;stopTimer();saveProg(sc);stack[stack.length-1]=()=>results(sc);results(sc)}
+function results(sc){ui(`<div class="ctr"><div class="tr">🏆</div><h2>Session Results</h2><div class="sc">${sc} / ${qs.length}</div><small>${Math.round(sc/qs.length*100)}% correct</small></div><div class="stats"><div class="st ok"><b>${sc}</b>Correct</div><div class="st no"><b>${qs.length-sc}</b>Wrong</div><div class="st"><b>${qs.length}</b>Total</div></div>`+
+ qs.map((x,i)=>{const ok=ans[i]==x.a;return`<div class="card" style="border-left:4px solid var(--${ok?"ok":"no"});margin-top:12px"><small style="color:var(--${ok?"ok":"no"})">Question ${i+1} • ${ok?"Correct":"Incorrect"}</small><h3>${esc(x.q)}</h3>`+
+ x.o.map((o,j)=>`<div class="rv${j==x.a?" ok":j==ans[i]?" no":""}"><b>${"ABCDEF"[j]})</b> ${esc(o)}${j==x.a?" ✓":j==ans[i]?" ✗ your answer":""}</div>`).join("")+`<div class="ex"><b>Explanation:</b> ${esc(x.e)}</div></div>`}).join("")+
+ `<button class="btn" style="margin-top:16px" onclick="home()">🏠 Return to Home</button>`)}
+boot();
+</script></body></html>
