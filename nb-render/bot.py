@@ -136,7 +136,6 @@ async def grade_selection(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await rd("SET", f"pending:{q.from_user.id}", key, "EX", 604800)
     _, price, info = PACKAGES[key]
     text = (f"📌 <b>Selected Package:</b> {pretty(key)}\n💰 <b>Price:</b> {price} ETB\n📚 <b>Includes:</b> {info}\n"
-            f"📅 <b>Valid until:</b> {until_text()}\n\n💳 <b>Payment Instructions:</b>\n"
             "Please transfer the amount via CBE or Telebirr, then send your payment receipt screenshot here!")
     await q.message.edit_text(text, parse_mode="HTML",
                               reply_markup=Kb([[Btn("💳 Payment Info (CBE / Telebirr)", callback_data="pay_info")]]))
@@ -184,8 +183,8 @@ async def admin_decision(update: Update, context: ContextTypes.DEFAULT_TYPE):
             await rd("SADD", acc_key(pkg), uid)
             await rd("RPUSH", "payments", json.dumps({"uid": uid, "pkg": pkg, "etb": PACKAGES[pkg][1],
                                                       "season": season(), "at": dt.datetime.now(EAT).isoformat()}))
-            await context.bot.send_message(uid, f"🎉 <b>Payment Approved!</b> You now have full access to <b>{pretty(pkg)}</b>.\n"
-                                           f"📅 Valid until {until_text()}.\n\nClick below to start practicing:",
+            await context.bot.send_message(uid, f"🎉 <b>Payment Approved!</b> You now have full access to <b>{pretty(pkg)}</b>.\n\n"
+                                           "Click below to start practicing:",
                                            reply_markup=portal_kb(), parse_mode="HTML")
         else:
             await context.bot.send_message(uid, "❌ <b>Payment Rejected.</b> Your receipt could not be verified. "
