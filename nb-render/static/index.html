@@ -55,7 +55,7 @@ const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&
 const user=(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user&&tg.initDataUnsafe.user.first_name)||"Student";
 $("stu").textContent="Student: "+user;
 const GR=[["G9","Grade 9","General"],["G10","Grade 10","General"],["G11_NAT","Grade 11","Natural"],["G11_SOC","Grade 11","Social"],["G12_NAT","Grade 12","Natural"],["G12_SOC","Grade 12","Social"]];
-const YR=[2015,2016,2017],IC={Math:"🧮",Phys:"⚛️",Chem:"🧪",Biol:"🧬",Engl:"🔤",Geog:"🌍",Hist:"🏛️",Econ:"📈",Citi:"⚖️",Info:"💻",Heal:"🏃",Gene:"💼",Agri:"🌾"};
+const YR=[2018,2017,2016,2015,2014,2013],ES={G12_NAT:["Mathematics","English","Chemistry","Biology","Physics","Scholastic Aptitude (SAT)"],G12_SOC:["Mathematics","English","History","Geography","Economics","Scholastic Aptitude (SAT)"]},IC={Scho:"🧠",Math:"🧮",Phys:"⚛️",Chem:"🧪",Biol:"🧬",Engl:"🔤",Geog:"🌍",Hist:"🏛️",Econ:"📈",Citi:"⚖️",Info:"💻",Heal:"🏃",Gene:"💼",Agri:"🌾"};
 /* Syllabus: one line per subject -> Subject|unit;unit;...  (unit titles are the keys in the q/*.json files) */
 const SYL={
 G9:`Mathematics|Further on Sets;The Number System;Solving Equations;Solving Inequalities;Introduction to Trigonometry;Regular Polygons;Congruency and Similarity;Vectors in Two Dimensions;Statistics and Probability
@@ -120,8 +120,13 @@ function ui(h){$("v").innerHTML=h;$("bk").hidden=!stack.length;if(tg)stack.lengt
 function push(f){stack.push(f);f()}
 function back(){stopTimer();stack.pop();(stack[stack.length-1]||home)()}
 function home(){stopTimer();stack=[];ui((NOAUTH?`<div class="al">Please open this app from the NB Exam bot.</div>`:"")+`<p class="lab">Select Grade &amp; Stream</p><div class="grid">`+GR.map((g,i)=>`<div class="card ck gc" style="${ACC.has(g[0])?"":"opacity:.55"}" onclick="openG(${i})"><span class="b ${g[2]=="Social"?"so":"na"}">${g[2]}</span><b>${ACC.has(g[0])?"":"🔒 "}${g[1]}</b></div>`).join("")+`</div>`)}
-const vSubj=gi=>()=>{const k=GR[gi][0],L=parse(k),g12=k.startsWith("G12");
- ui(`<h2>${GR[gi][1]} ${GR[gi][2]} – Subjects</h2>`+(g12?`<div class="tabs"><button class="${tab=="U"?"on":""}" onclick="tab='U';stack[stack.length-1]()">📖 Units</button><button class="${tab=="E"?"on":""}" onclick="tab='E';stack[stack.length-1]()">🎓 Entrance Exams</button></div>`:"")+`<div class="col">`+L.map((s,i)=>`<div class="card ck" onclick="push(vUnits(${gi},${i}))"><span class="ic">${IC[s.n.slice(0,4)]||"📘"}</span><div><b>${s.n}</b><small>${isE(k)?"Past papers 2015–2017":s.u.length+" units"}</small></div></div>`).join("")+`</div>`)};
+const vSubj=gi=>()=>{const k=GR[gi][0],L=parse(k),g12=k.startsWith("G12"),E=isE(k);
+ ui(`<h2>${GR[gi][1]} ${GR[gi][2]} – ${E?"Entrance Exams":"Subjects"}</h2>`+(g12?`<div class="tabs"><button class="${tab=="U"?"on":""}" onclick="tab='U';stack[stack.length-1]()">📖 Units</button><button class="${tab=="E"?"on":""}" onclick="tab='E';stack[stack.length-1]()">🎓 Entrance Exams</button></div>`:"")+`<div class="col">`+(E?YR.map(y=>`<div class="card ck" onclick="push(vEYear(${gi},${y}))"><span class="ic">🎓</span><div><b>${y} E.C EUEE</b><small>${ES[k].length} subjects</small></div></div>`):L.map((s,i)=>`<div class="card ck" onclick="push(vUnits(${gi},${i}))"><span class="ic">${IC[s.n.slice(0,4)]||"📘"}</span><div><b>${s.n}</b><small>${s.u.length+" units"}</small></div></div>`)).join("")+`</div>`)};
+const vEYear=(gi,y)=>async()=>{const k=GR[gi][0];ui(`<small>Loading…</small>`);const Q=await loadQ(k,"Entrance "+y);
+ ui(`<h2>${y} E.C EUEE – Subjects</h2><div class="col">`+ES[k].map((s,i)=>{const n=(Q[s]||[]).length,P=PROG[k+"/Entrance "+y+"/"+s];return`<div class="card ck" onclick="startE(${gi},${y},${i})"><span class="ic">${IC[s.slice(0,4)]||"📘"}</span><div><b>${s}</b><small>${n?n+" questions"+(P?` • Best: ${P.b}/${P.n}`:""):"Coming soon"}</small></div></div>`}).join("")+`</div>`)};
+function startE(gi,y,i){const k=GR[gi][0],s=ES[k][i],q=(cache[k+"/entrance-"+y]||{})[s];
+ if(!q||!q.length){const m="Questions for this exam are coming soon.";tg?tg.showAlert(m):alert(m);return}
+ pend={qs:q,title:GR[gi][1]+" "+GR[gi][2]+" • "+y+" E.C EUEE • "+s,timed:true,key:k+"/Entrance "+y+"/"+s};$("md").hidden=false}
 const vUnits=(gi,si)=>async()=>{const k=GR[gi][0],s=parse(k)[si],E=isE(k);
  ui(`<small>Loading…</small>`);const Q=await loadQ(k,s.n),items=E?YR.map(y=>"Entrance "+y):s.u;
  ui(`<h2>${s.n} – ${E?"Past Papers":"Units"}</h2><div class="col">`+items.map((u,i)=>{const n=(Q[u]||[]).length;return`<div class="card ck" onclick="start(${gi},${si},${i})"><span class="num">${E?"📄":i+1}</span><div><b>${esc(u)}</b><small>${n?n+" questions"+(PROG[k+"/"+s.n+"/"+u]?` • Best: ${PROG[k+"/"+s.n+"/"+u].b}/${PROG[k+"/"+s.n+"/"+u].n}`:""):"Coming soon"}</small></div></div>`}).join("")+`</div>`)};
