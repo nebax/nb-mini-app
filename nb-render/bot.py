@@ -16,12 +16,12 @@ MINI_APP_URL = os.getenv("MINI_APP_URL") or os.environ["RENDER_EXTERNAL_URL"]
 R_URL, R_TOK = os.environ["UPSTASH_REDIS_REST_URL"], os.environ["UPSTASH_REDIS_REST_TOKEN"]
 
 PACKAGES = {   # key: (button, price ETB, what is included)
-    "grade_9":      ("📗 Grade 9 Student", 200, "All Grade 9 subjects, unit by unit"),
-    "grade_10":     ("📙 Grade 10 Student", 200, "All Grade 10 subjects, unit by unit"),
-    "grade_11_nat": ("🧪 Grade 11 Natural Science", 200, "All Grade 11 Natural Science subjects"),
-    "grade_11_soc": ("📜 Grade 11 Social Science", 200, "All Grade 11 Social Science subjects"),
-    "grade_12_nat": ("🔬 Grade 12 Natural Science", 300, "Grade 12 units + Entrance exam practice"),
-    "grade_12_soc": ("📚 Grade 12 Social Science", 300, "Grade 12 units + Entrance exam practice"),
+    "grade_9":      ("📗 Grade 9 Student", 150, "All Grade 9 subjects, unit by unit"),
+    "grade_10":     ("📙 Grade 10 Student", 150, "All Grade 10 subjects, unit by unit"),
+    "grade_11_nat": ("🧪 Grade 11 Natural Science", 150, "All Grade 11 Natural Science subjects"),
+    "grade_11_soc": ("📜 Grade 11 Social Science", 150, "All Grade 11 Social Science subjects"),
+    "grade_12_nat": ("🔬 Grade 12 Natural Science", 250, "Grade 12 units + Entrance exam practice"),
+    "grade_12_soc": ("📚 Grade 12 Social Science", 250, "Grade 12 units + Entrance exam practice"),
 }
 pretty = lambda k: PACKAGES[k][0].split(" ", 1)[1]
 
