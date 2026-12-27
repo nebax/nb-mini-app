@@ -11,7 +11,7 @@ button{color:inherit;font:inherit}
 header{text-align:center;margin-bottom:16px}
 .logo{width:48px;height:48px;background:linear-gradient(135deg,#3b82f6,#1d4ed8);border-radius:14px;display:inline-flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:8px}
 h1{font-size:20px;font-weight:800}header p{font-size:12px;color:var(--mu);margin-top:2px}#stu{color:#fbbf24}
-h2{font-size:16px;font-weight:800;margin-bottom:12px}h3{font-size:14px;line-height:1.4;margin:4px 0 12px}
+h2{font-size:16px;font-weight:800;margin-bottom:12px}h3{font-size:14px;line-height:1.4;margin:4px 0 12px;white-space:pre-line}.qi{display:block;max-width:100%;margin:2px auto 12px;border-radius:10px;background:#fff}
 small{font-size:11px;color:var(--mu);display:block}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px}
 .ck{cursor:pointer;display:flex;align-items:center;gap:12px;transition:.15s}.ck:active{transform:scale(.98);border-color:var(--ac)}
@@ -135,7 +135,7 @@ function start(gi,si,i){const k=GR[gi][0],s=parse(k)[si],u=(isE(k)?YR.map(y=>"En
  pend={qs:q,title:GR[gi][1]+" "+GR[gi][2]+" • "+s.n+" • "+u,timed:isE(k),key:k+"/"+s.n+"/"+u};$("md").hidden=false}
 function begin(m){$("md").hidden=true;mode=m;qs=pend.qs;title=pend.title;timed=!!pend.timed&&m=="e";push(vQuiz)}
 const vQuiz=()=>{ans={};ui(`<div class="row"><span class="b na">${esc(title)}</span><span class="b">${mode=="i"?"⚡ Instant":"📝 Exam"}</span></div><div class="stk"><div class="tally" id="tl"></div><div class="pgt"><i id="pb"></i></div></div>`+
- qs.map((x,i)=>`<div class="card q" id="q${i}"><small class="ac">Question ${i+1} of ${qs.length}</small><h3>${esc(x.q)}</h3>`+x.o.map((o,j)=>`<div class="op" id="o${i}_${j}" onclick="pick(${i},${j})"><span class="k">${"ABCDEF"[j]}</span><span>${esc(o)}</span></div>`).join("")+`<div class="ex" id="e${i}" hidden><b>Explanation:</b> ${esc(x.e)}</div></div>`).join("")+
+ qs.map((x,i)=>`<div class="card q" id="q${i}"><small class="ac">Question ${i+1} of ${qs.length}</small><h3>${esc(x.q)}</h3>${x.img?`<img class="qi" src="${x.img}" alt="Figure">`:""}`+x.o.map((o,j)=>`<div class="op" id="o${i}_${j}" onclick="pick(${i},${j})"><span class="k">${"ABCDEF"[j]}</span><span>${esc(o)}</span></div>`).join("")+`<div class="ex" id="e${i}" hidden><b>Explanation:</b> ${esc(x.e)}</div></div>`).join("")+
  `<div id="al" class="al" hidden></div><button class="btn" onclick="finish()">🏁 View Results</button>`);tally();startTimer()};
 function stopTimer(){clearInterval(tmr);tmr=null}
 function paint(){const e=$("tm");if(e){const m=Math.floor(tleft/60),s=tleft%60;e.textContent="⏱ "+m+":"+String(s).padStart(2,"0")}}
@@ -152,7 +152,7 @@ function finish(force){const miss=qs.map((_,i)=>i).filter(i=>ans[i]==null);
   $("q"+miss[0]).scrollIntoView({behavior:"smooth",block:"center"});return}
  const sc=qs.filter((x,i)=>ans[i]==x.a).length;stopTimer();saveProg(sc);stack[stack.length-1]=()=>results(sc);results(sc)}
 function results(sc){ui(`<div class="ctr"><div class="tr">🏆</div><h2>Session Results</h2><div class="sc">${sc} / ${qs.length}</div><small>${Math.round(sc/qs.length*100)}% correct</small></div><div class="stats"><div class="st ok"><b>${sc}</b>Correct</div><div class="st no"><b>${qs.length-sc}</b>Wrong</div><div class="st"><b>${qs.length}</b>Total</div></div>`+
- qs.map((x,i)=>{const ok=ans[i]==x.a;return`<div class="card" style="border-left:4px solid var(--${ok?"ok":"no"});margin-top:12px"><small style="color:var(--${ok?"ok":"no"})">Question ${i+1} • ${ok?"Correct":"Incorrect"}</small><h3>${esc(x.q)}</h3>`+
+ qs.map((x,i)=>{const ok=ans[i]==x.a;return`<div class="card" style="border-left:4px solid var(--${ok?"ok":"no"});margin-top:12px"><small style="color:var(--${ok?"ok":"no"})">Question ${i+1} • ${ok?"Correct":"Incorrect"}</small><h3>${esc(x.q)}</h3>${x.img?`<img class="qi" src="${x.img}" alt="Figure">`:""}`+
  x.o.map((o,j)=>`<div class="rv${j==x.a?" ok":j==ans[i]?" no":""}"><b>${"ABCDEF"[j]})</b> ${esc(o)}${j==x.a?" ✓":j==ans[i]?" ✗ your answer":""}</div>`).join("")+`<div class="ex"><b>Explanation:</b> ${esc(x.e)}</div></div>`}).join("")+
  `<button class="btn" style="margin-top:16px" onclick="home()">🏠 Return to Home</button>`)}
 boot();
